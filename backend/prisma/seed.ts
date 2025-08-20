@@ -237,7 +237,35 @@ async function main() {
       interviewFlowId: interviewFlow1.id,
       interviewTypeId: interviewType3.id,
       name: 'Manager Interview',
+      orderIndex: 3,
+    },
+  });
+
+  // Create Interview Steps for Data Science Flow (interviewFlow2)
+  const interviewStep4 = await prisma.interviewStep.create({
+    data: {
+      interviewFlowId: interviewFlow2.id,
+      interviewTypeId: interviewType1.id,
+      name: 'Initial Screening',
+      orderIndex: 1,
+    },
+  });
+
+  const interviewStep5 = await prisma.interviewStep.create({
+    data: {
+      interviewFlowId: interviewFlow2.id,
+      interviewTypeId: interviewType2.id,
+      name: 'Technical Interview',
       orderIndex: 2,
+    },
+  });
+
+  const interviewStep6 = await prisma.interviewStep.create({
+    data: {
+      interviewFlowId: interviewFlow2.id,
+      interviewTypeId: interviewType3.id,
+      name: 'Data Science Challenge',
+      orderIndex: 3,
     },
   });
 
@@ -275,7 +303,7 @@ async function main() {
       positionId: position2.id,
       candidateId: candidate1.id,
       applicationDate: new Date(),
-      currentInterviewStep: interviewStep2.id,
+      currentInterviewStep: interviewStep5.id, // Using step from interviewFlow2
     },
   });
 
@@ -312,7 +340,7 @@ async function main() {
       },
       {
         applicationId: application2.id,
-        interviewStepId: interviewStep1.id,
+        interviewStepId: interviewStep4.id, // Using step from interviewFlow2
         employeeId: employee1.id,
         interviewDate: new Date(),
         result: 'Passed',
